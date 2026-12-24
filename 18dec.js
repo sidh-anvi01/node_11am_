@@ -2,6 +2,7 @@
 const express=require("express")
 const mongoose = require("mongoose")
 const bcrypt=require("bcrypt")
+const jwt=require("jsonwebtoken")
 const app=express()
 
 
@@ -81,8 +82,12 @@ app.post("/login",async(req,res)=>{
    })
   }
 
+
+  const token=jwt.sign({id:user._id},"you_secret_key",{expiresIn:'1h'})
+
   return res.json({
    success:true,
+   token,
    message:"login success"
   })
 
