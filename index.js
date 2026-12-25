@@ -25,22 +25,41 @@
 // 3dec   routes :
 
 
+// const express=require("express")
+// const userRoutes=require("./routes/userRoutes")
+// const productRoutes=require("./routes/productRoutes")
+// const app=express()
+
+
+
+
+// app.get("/",(req,res)=>{
+//     res.send("api working ")
+// })
+
+// app.use("/userApi",userRoutes)
+// app.use("/product",productRoutes)
+
+
+// app.listen(9000)
+
+
+
+
+
 const express=require("express")
-const userRoutes=require("./routes/userRoutes")
-const productRoutes=require("./routes/productRoutes")
+const postRoutes=require("./routes/postRoutes")
 const app=express()
 
 
 
-
 app.get("/",(req,res)=>{
-    res.send("api working ")
+    res.send("this is health api")
 })
 
-app.use("/userApi",userRoutes)
-app.use("/product",productRoutes)
 
+app.use("/api/post",postRoutes)
 
-app.listen(9000)
-
-
+app.listen(9000,()=>{
+    console.log("this is runnign on port 9000")
+})
